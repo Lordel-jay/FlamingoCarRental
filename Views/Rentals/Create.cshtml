@@ -1,0 +1,12 @@
+@model RentVM
+@{ ViewData["Title"] = "Book car"; }
+<div class="col-md-6 mx-auto card card-body">
+<h3>Rent @Model.Car!.Make @Model.Car.Model</h3>
+<p>@Model.Car.PricePerDay.ToString("C") per day</p>
+<form method="post">
+  <div asp-validation-summary="All" class="text-danger"></div>
+  <input type="hidden" asp-for="CarId" />
+  <div class="mb-3"><label asp-for="StartDate"></label><input asp-for="StartDate" class="form-control" /></div>
+  <div class="mb-3"><label asp-for="EndDate"></label><input asp-for="EndDate" class="form-control" /></div>
+  <button class="btn btn-flamingo">Continue to payment</button> <a asp-controller="Cars" asp-action="Index">Back</a>
+</form></div>

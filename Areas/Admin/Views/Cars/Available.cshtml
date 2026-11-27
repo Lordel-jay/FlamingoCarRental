@@ -1,0 +1,30 @@
+@model List<Car>
+@{
+    ViewData["Title"] = "Available cars";
+}
+<h2>Available cars (@Model.Count)</h2>
+<table class="table table-striped bg-white align-middle">
+    <tr><th>Photo</th><th>Car</th><th>Year</th><th>Plate</th><th>Price/day</th><th>Seats</th><th></th></tr>
+    @foreach (var c in Model)
+    {
+        <tr>
+            <td>
+                @if (!string.IsNullOrWhiteSpace(c.ImageUrl))
+                {
+                    <img src="@c.ImageUrl" alt="@c.Make @c.Model" style="width:90px;height:60px;object-fit:cover" class="rounded" />
+                }
+                else
+                {
+
+                    <span class="car-emoji" style="font-size:2rem">🚗</span>
+                }
+            </td>
+            <td>@c.Make @c.Model</td>
+            <td>@c.Year</td>
+            <td>@c.PlateNumber</td>
+            <td>@c.PricePerDay.ToString("C")</td>
+            <td>@c.Seats</td>
+            <td><form method="post" asp-action="Delete" asp-route-id="@c.Id" onsubmit="return confirm('Delete this car?')"><button class="btn btn-sm btn-outline-danger">Delete</button></form></td>
+        </tr>
+    }
+</table>

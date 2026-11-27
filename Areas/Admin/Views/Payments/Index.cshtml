@@ -1,0 +1,14 @@
+@model List<Payment>
+@{ ViewData["Title"] = "Payments"; }
+<h2>Payment monitoring</h2>
+<div class="mb-3">
+  <a class="btn btn-sm btn-outline-dark" asp-action="Index">All</a>
+  @foreach (var s in Enum.GetValues<PaymentStatus>()) { <a class="btn btn-sm btn-outline-dark" asp-action="Index" asp-route-status="@s">@s</a> }
+</div>
+<p><strong>Total shown:</strong> @Model.Select(p => p.Amount).Sum().ToString("C") &nbsp; | &nbsp; <strong>Paid:</strong> @Model.Where(p => p.Status == PaymentStatus.Paid).Select(p => p.Amount).Sum().ToString("C")</p>
+<table class="table table-striped bg-white"><tr><th>#</th><th>Client</th><th>Car</th><th>Amount</th><th>Method</th><th>Status</th><th>Paid on</th></tr>
+@foreach (var p in Model)
+{
+  <tr><td>@p.Id</td><td>@p.Rental!.User!.FullName</td><td>@p.Rental.Car!.Make @p.Rental.Car.Model</td><td>@p.Amount.ToString("C")</td><td>@p.Method</td><td>@p.Status</td><td>@p.PaidOn?.ToString("dd MMM yyyy HH:mm")</td></tr>
+}
+</table>

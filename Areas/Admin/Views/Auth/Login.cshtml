@@ -1,0 +1,11 @@
+@model LoginVM
+@{ ViewData["Title"] = "Admin login"; }
+<div class="col-md-5 mx-auto card card-body">
+<h3>Admin Login</h3>
+<form method="post">
+  <div asp-validation-summary="All" class="text-danger"></div>
+  <input type="hidden" asp-for="ReturnUrl" />
+  <div class="mb-3"><label asp-for="Email"></label><input asp-for="Email" class="form-control" /></div>
+  <div class="mb-3"><label asp-for="Password"></label><input asp-for="Password" class="form-control" /></div>
+  <button class="btn btn-flamingo">Login</button>
+</form></div>

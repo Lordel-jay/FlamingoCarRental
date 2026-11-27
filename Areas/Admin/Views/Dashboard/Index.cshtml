@@ -1,0 +1,139 @@
+@model DashboardVM
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2 class="mb-4">Admin Dashboard</h2>
+
+<!-- Dashboard Statistics -->
+<div class="row mb-4">
+    @foreach (var (label, value) in new[]
+    {
+        ("Total cars", Model.TotalCars.ToString()),
+        ("Available", Model.AvailableCars.ToString()),
+        ("Active rentals", Model.ActiveRentals.ToString()),
+        ("Clients", Model.TotalClients.ToString()),
+        ("Pending payments", Model.PendingPayments.ToString()),
+        ("Revenue", Model.Revenue.ToString("C"))
+    })
+    {
+        <div class="col-md-2 col-6 mb-2">
+            <div class="card card-body text-center shadow-sm">
+                <div class="text-muted small">@label</div>
+                <div class="fs-4 fw-bold">@value</div>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="row">
+
+    <!-- Recent Rentals -->
+    <div class="col-md-8">
+
+        <h5 class="mb-3">Recent Rentals</h5>
+
+        <div class="table-responsive">
+            <table class="table bg-white table-hover align-middle shadow-sm">
+
+                <thead class="table-light">
+                    <tr>
+                        <th>Client</th>
+                        <th>Car</th>
+                        <th>Dates</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var r in Model.Recent)
+                    {
+                        <tr>
+
+                            <td>
+                                @r.User?.FullName
+                            </td>
+
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+
+                                    @if (!string.IsNullOrWhiteSpace(r.Car?.ImageUrl))
+                                    {
+                                        <img src="@r.Car.ImageUrl"
+                                             alt="@r.Car.Make @r.Car.Model"
+                                             class="dashboard-car-image" />
+                                    }
+
+                                    <div>
+                                        <strong>
+                                            @r.Car?.Make @r.Car?.Model
+                                        </strong>
+                                        <br />
+                                        <small class="text-muted">
+                                            @r.Car?.Year
+                                        </small>
+                                    </div>
+
+                                </div>
+                            </td>
+
+                            <td>
+                                @r.StartDate.ToString("dd MMM")
+                                -
+                                @r.EndDate.ToString("dd MMM")
+                            </td>
+
+                            <td>
+                                @r.TotalPrice.ToString("C")
+                            </td>
+
+                            <td>
+                                <span class="badge bg-primary">
+                                    @r.Status
+                                </span>
+                            </td>
+
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+
+    <!-- Top Rated Cars -->
+    <div class="col-md-4">
+
+        <h5 class="mb-3">Top Rated Cars</h5>
+
+        <ul class="list-group shadow-sm">
+
+            @foreach (var t in Model.TopCars)
+            {
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+
+                    <span>@t.Name</span>
+
+                    <span class="text-nowrap">
+                        ⭐ @t.Avg.ToString("0.0")
+                        (@t.Count)
+                    </span>
+
+                </li>
+            }
+
+            @if (!Model.TopCars.Any())
+            {
+                <li class="list-group-item text-muted">
+                    No ratings yet
+                </li>
+            }
+
+        </ul>
+
+    </div>
+
+</div>

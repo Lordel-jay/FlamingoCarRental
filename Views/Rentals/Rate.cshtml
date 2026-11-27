@@ -1,0 +1,12 @@
+@model RateVM
+@{ ViewData["Title"] = "Rate car"; }
+<div class="col-md-6 mx-auto card card-body">
+<h3>Rate @Model.CarName</h3>
+<form method="post">
+  <div asp-validation-summary="All" class="text-danger"></div>
+  <input type="hidden" asp-for="RentalId" />
+  <div class="mb-3"><label asp-for="Stars"></label>
+    <select asp-for="Stars" class="form-select"><option value="5">5 - Excellent</option><option value="4">4 - Good</option><option value="3">3 - Okay</option><option value="2">2 - Poor</option><option value="1">1 - Terrible</option></select></div>
+  <div class="mb-3"><label asp-for="Comment"></label><textarea asp-for="Comment" class="form-control" rows="3"></textarea></div>
+  <button class="btn btn-flamingo">Submit rating</button>
+</form></div>

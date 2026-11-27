@@ -1,0 +1,13 @@
+@model RegisterVM
+@{ ViewData["Title"] = "Sign up"; }
+<div class="col-md-6 mx-auto card card-body">
+<h3>Create your account</h3>
+<form method="post">
+  <div asp-validation-summary="All" class="text-danger"></div>
+  <div class="mb-3"><label asp-for="FullName"></label><input asp-for="FullName" class="form-control" /></div>
+  <div class="mb-3"><label asp-for="Email"></label><input asp-for="Email" class="form-control" /></div>
+  <div class="mb-3"><label asp-for="DrivingLicenseNo"></label><input asp-for="DrivingLicenseNo" class="form-control" /></div>
+  <div class="mb-3"><label asp-for="Password"></label><input asp-for="Password" class="form-control" /><small class="text-muted">Min 8 chars with upper, lower, digit and symbol.</small></div>
+  <div class="mb-3"><label asp-for="ConfirmPassword"></label><input asp-for="ConfirmPassword" class="form-control" /></div>
+  <button class="btn btn-flamingo">Sign up</button> <a asp-action="Login">Already registered?</a>
+</form></div>

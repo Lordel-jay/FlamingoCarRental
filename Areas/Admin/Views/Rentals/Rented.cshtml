@@ -1,0 +1,13 @@
+@model List<Rental>
+@{ ViewData["Title"] = "Rented cars"; }
+<h2>Cars currently rented out (@Model.Count)</h2>
+<table class="table table-striped bg-white"><tr><th>Car</th><th>Client</th><th>Email</th><th>From</th><th>Due back</th><th>Total</th><th></th></tr>
+@foreach (var r in Model)
+{
+  <tr><td>@r.Car!.Make @r.Car.Model (@r.Car.PlateNumber)</td><td>@r.User!.FullName</td><td>@r.User.Email</td>
+  <td>@r.StartDate.ToString("dd MMM yyyy")</td>
+  <td>@r.EndDate.ToString("dd MMM yyyy") @if (r.EndDate < DateTime.Today) { <span class="badge bg-danger">Overdue</span> }</td>
+  <td>@r.TotalPrice.ToString("C")</td>
+  <td><form method="post" asp-action="Return" asp-route-id="@r.Id"><button class="btn btn-sm btn-flamingo">Mark returned</button></form></td></tr>
+}
+</table>

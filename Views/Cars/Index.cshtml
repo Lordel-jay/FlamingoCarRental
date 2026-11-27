@@ -1,0 +1,94 @@
+@model List<Car>
+
+@{
+    ViewData["Title"] = "Choose a car";
+}
+
+<h2 class="page-title">🦩 Choose your car</h2>
+
+<form class="row g-2 mb-4" method="get">
+    <div class="col-auto">
+        <input name="q"
+               value="@ViewBag.Q"
+               class="form-control"
+               placeholder="Search make or model" />
+    </div>
+
+    <div class="col-auto">
+        <button class="btn btn-flamingo">Search</button>
+    </div>
+</form>
+
+<div class="row g-4">
+
+    @foreach (var c in Model)
+    {
+        var avg = c.Ratings.Any()
+            ? c.Ratings.Average(r => r.Stars)
+            : 0;
+
+        <div class="col-md-4 col-sm-6">
+
+            <div class="card car-card h-100">
+
+                @if (!string.IsNullOrWhiteSpace(c.ImageUrl))
+                {
+                    <img src="@Url.Content(c.ImageUrl)"
+                         alt="@c.Make @c.Model"
+                         class="car-image"
+                         loading="lazy"
+                         onerror="this.style.display='none';
+                    this.nextElementSibling.style.display='flex';" />
+                }
+
+                <div class="car-image-fallback"
+                     style="@(string.IsNullOrWhiteSpace(c.ImageUrl) ? "display:flex" : "display:none")">
+                    🚗
+                </div>
+
+                <div class="card-body">
+
+                    <h5>
+                        @c.Make @c.Model
+                        <small class="text-muted">(@c.Year)</small>
+                    </h5>
+
+                    <p>@c.Seats seats · @c.Transmission</p>
+
+                    <p>
+                        ⭐
+                        @(c.Ratings.Any()
+                            ? avg.ToString("0.0") + " (" + c.Ratings.Count + ")"
+                            : "No ratings yet")
+                    </p>
+
+                    <p class="car-price">
+                        @c.PricePerDay.ToString("C") / day
+                    </p>
+
+                    @if (c.IsAvailable)
+                    {
+                        <a class="btn btn-flamingo"
+                           asp-controller="Rentals"
+                           asp-action="Create"
+                           asp-route-carId="@c.Id">
+                            Rent this car
+                        </a>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">
+                            Currently rented
+                        </span>
+                    }
+
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <p>No cars found.</p>
+}

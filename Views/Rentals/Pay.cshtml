@@ -1,0 +1,17 @@
+@model PayVM
+@{ ViewData["Title"] = "Payment"; }
+<div class="col-md-6 mx-auto card card-body">
+<h3>Payment</h3>
+<p>@Model.CarName - total <strong>@Model.Amount.ToString("C")</strong></p>
+<form method="post">
+  <div asp-validation-summary="All" class="text-danger"></div>
+  <input type="hidden" asp-for="RentalId" />
+  <div class="mb-3"><label asp-for="CardHolder"></label><input asp-for="CardHolder" class="form-control" /></div>
+  <div class="mb-3"><label asp-for="CardNumber"></label><input asp-for="CardNumber" class="form-control" placeholder="4111111111111111" /></div>
+  <div class="row"><div class="col mb-3"><label asp-for="Expiry"></label><input asp-for="Expiry" class="form-control" /></div>
+  <div class="col mb-3"><label asp-for="CVV"></label><input asp-for="CVV" class="form-control" /></div></div>
+  <button class="btn btn-flamingo">Pay @Model.Amount.ToString("C")</button>
+  <small class="d-block text-muted mt-2">Demo payment: no real charge is made and card details are not stored.</small>
+</form>
+<form method="post" asp-action="Cancel" asp-route-id="@Model.RentalId" class="mt-2"><button class="btn btn-sm btn-outline-secondary">Cancel booking</button></form>
+</div>
